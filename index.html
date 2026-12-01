@@ -3028,7 +3028,17 @@ body[data-not-sent] > #vis-container ~ #not-sent {
 <div class="info rv"><span><i class="ti ti-calendar" aria-hidden="true"></i>Data: em breve</span><span><i class="ti ti-map-pin" aria-hidden="true"></i>Local: em breve</span></div>
 <div class="hb rv"><button class="btn gold big" data-act="play"><i class="ti ti-player-play" aria-hidden="true"></i>Jogar agora</button><button class="btn ghost big" data-go="topo"><i class="ti ti-arrow-up" aria-hidden="true"></i>Voltar ao topo</button></div>
 </section>
-<footer class="sft"><b>Vila Vagalume</b>Um jogo de investigação de Laura e Emilly · Tela inicial inspirada em A Noite Estrelada, de Vincent van Gogh (1889)</footer>
+<footer class="sft"><b>Vila Vagalume</b>Um jogo de investigação de Laura e Emilly · Tela inicial inspirada em A Noite Estrelada, de Vincent van Gogh (1889)
+<!-- Parceiros do projeto Cyber Maker -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px auto 0;font-size:13px;font-weight:500">
+<span style="opacity:.85">Projeto Cyber Maker</span>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;padding:12px 26px;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)">
+<img src="logos/senai.png" alt="SENAI" style="height:30px;width:auto;display:block">
+<img src="logos/polo-inovale.png" alt="Polo Inovale" style="height:36px;width:auto;display:block">
+<img src="logos/prefeitura-joacaba.png" alt="Prefeitura de Joaçaba" style="height:36px;width:auto;display:block">
+</div>
+</div>
+</footer>
 </div>
 <div id="vn">
 <div class="au"><button class="ib" data-act="site" aria-label="Voltar ao site do jogo" title="Voltar ao site"><i class="ti ti-world" aria-hidden="true"></i></button><button class="ib" id="bmus" data-act="mus" aria-label="Ligar ou desligar a música" title="Música"><i class="ti ti-music" aria-hidden="true"></i></button><button class="ib" id="bsfx" data-act="sfx" aria-label="Ligar ou desligar os efeitos sonoros" title="Efeitos sonoros"><i class="ti ti-volume" aria-hidden="true"></i></button></div>
@@ -3041,7 +3051,7 @@ const root=document.getElementById('vn'),scr=document.getElementById('vn-screen'
 const $=id=>root.querySelector('#'+id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I=n=>`<i class="ti ti-${n}" aria-hidden="true"></i>`;
-let lastY=220;
+let lastY=220,mwT=0;
 let standalone=false;try{standalone=window.self===window.top}catch(e){}
 if(standalone){try{document.title='Vila Vagalume - um jogo de Laura e Emilly';const m=document.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1';document.head.appendChild(m);document.body.style.margin='0';document.body.style.background='#DCEEFB';siteEl.style.borderRadius='0';siteEl.style.border='none';root.style.maxWidth='980px';root.style.margin='16px auto'}catch(e){}}
 
@@ -3421,7 +3431,7 @@ typer=setInterval(()=>{i++;el.textContent=ch.slice(0,i).join('');if(snd&&i%3===0
 function skipType(){const el=root.querySelector('[data-full]');if(el){stopType();el.textContent=el.dataset.full;el.classList.add('done')}}
 
 function openModal(html,cls){stopType();root.style.minHeight='';
-mw.innerHTML=`<div class="md ${cls||''}" role="dialog" aria-modal="true">${html}</div>`;mw.classList.add('on');
+mw.innerHTML=`<div class="md ${cls||''}" role="dialog" aria-modal="true">${html}</div>`;mw.classList.add('on');mwT=performance.now();
 const box=mw.firstElementChild,h=box.offsetHeight;if(h+28>root.offsetHeight)root.style.minHeight=(h+28)+'px';
 const H=root.offsetHeight;let top=lastY-h/2;top=Math.max(14,Math.min(top,H-h-14));box.style.top=top+'px';
 const f=box.querySelector('.b.p')||box.querySelector('.b');if(f){try{f.focus({preventScroll:true})}catch(e){}}}
@@ -3547,7 +3557,7 @@ case'reset':askReset();break;
 case'doReset':doReset();break;
 case'mus':toggleMus();break;
 case'sfx':toggleSfx();break}});
-mw.addEventListener('click',e=>{if(e.target===mw)closeModal()});
+mw.addEventListener('click',e=>{if(e.target===mw&&performance.now()-mwT>600)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mw.classList.contains('on'))closeModal()});
 
 const bars=document.getElementById('bars'),fbEl=document.getElementById('fb');
